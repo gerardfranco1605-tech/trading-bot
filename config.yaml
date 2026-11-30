@@ -1,0 +1,38 @@
+# ============================================================
+#  CONFIGURACIÓN DEL ASISTENTE DE TRADING
+#  Edita esta lista con los valores que quieras vigilar.
+#  "ticker" = símbolo de Yahoo Finance (búscalo en finance.yahoo.com)
+#  "nombre" = nombre que se usará para buscar noticias (mejor en inglés)
+# ============================================================
+
+valores:
+  - ticker: ASTS
+    nombre: AST SpaceMobile
+  - ticker: AAPL
+    nombre: Apple
+  - ticker: MSFT
+    nombre: Microsoft
+  - ticker: IWDA.AS
+    nombre: iShares MSCI World ETF
+  - ticker: SAN.MC
+    nombre: Banco Santander
+
+# Horizontes de predicción en días de mercado (5 ≈ 1 semana, 21 ≈ 1 mes, 63 ≈ 3 meses)
+horizontes: [5, 21, 63]
+
+# Peso de cada análisis en la puntuación final (deben sumar 1)
+pesos:
+  tecnico: 0.35
+  probabilidad: 0.25
+  noticias: 0.20
+  macro: 0.20
+
+# Umbrales de la señal final (puntuación entre -1 y +1)
+umbral_favorable: 0.25
+umbral_desfavorable: -0.25
+
+# Noticias: cuántos titulares analizar por consulta
+max_noticias: 25
+
+# Moneda en la que registras tus operaciones (solo informativo)
+moneda: EUR
