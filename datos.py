@@ -24,7 +24,7 @@ MACRO = {
 CONSULTAS_CONTEXTO = {
     "economia": ("Economía", 'economy OR inflation OR recession OR GDP OR "jobs report"'),
     "bancos": ("Bancos centrales y tipos", '"Federal Reserve" OR ECB OR "interest rates" OR "rate cut" OR "rate hike"'),
-    "politica": ("Política y geopolítica", 'geopolitics OR election OR tariffs OR sanctions OR war OR "trade deal" markets'),
+    "politica": ("Política y geopolítica", 'geopolitics OR election OR tariffs OR sanctions OR "trade war" OR "trade deal"'),
     "social": ("Social y consumo", '"consumer confidence" OR unemployment OR strikes OR protests OR "consumer spending"'),
     "tecnologia": ("Tecnología e IA", '"artificial intelligence" OR semiconductors OR "big tech" stocks'),
     "energia": ("Energía y materias primas", 'oil OR OPEC OR "natural gas" OR gold OR commodities prices'),
