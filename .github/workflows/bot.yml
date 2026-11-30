@@ -8,12 +8,11 @@ on:
   push:                   # se ejecuta solo al subir los archivos o al editar config.yaml
     paths-ignore:
       - "historial/**"
+      - "docs/**"
       - "LEEME.md"
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: bot-diario
@@ -22,9 +21,6 @@ concurrency:
 jobs:
   analizar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.publicar.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
 
@@ -43,21 +39,11 @@ jobs:
           WEB_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python bot.py
 
-      - name: Guardar historial de señales
+      - name: Publicar web e historial
         run: |
+          rm -rf docs && mkdir docs && cp -r web/. docs/
           git config user.name "bot-trading"
           git config user.email "bot-trading@users.noreply.github.com"
-          git add historial/historial_senales.csv
-          git commit -m "Señales $(date +%F)" || echo "Sin cambios"
+          git add docs historial
+          git commit -m "Informe $(date +%F)" || echo "Sin cambios"
           git push
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: web
-          include-hidden-files: true
-
-      - name: Publicar web
-        id: publicar
-        uses: actions/deploy-pages@v4
