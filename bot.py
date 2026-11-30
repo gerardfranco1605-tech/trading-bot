@@ -29,16 +29,18 @@ def main():
         print("No se pudo analizar ningún valor.")
         sys.exit(1)
 
-    evaluacion = None
+    evaluacion, primera_del_dia = None, False
     if not demo:
-        diario.guardar_senales(res["resultados"])
+        primera_del_dia = diario.guardar_senales(res["resultados"])
         evaluacion = diario.evaluar_senales(res["series"])
 
     ruta = web.generar(res, evaluacion, os.path.join(BASE, "web"))
     print(f"Web generada: {ruta}")
 
     token = os.environ.get("TELEGRAM_TOKEN", "").strip()
-    if token:
+    if token and not primera_del_dia:
+        print("Telegram: ya se envió el resumen de hoy.")
+    elif token:
         chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip() or telegram.descubrir_chat(token)
         if chat:
             telegram.enviar(token, chat, telegram.resumen(res, evaluacion, os.environ.get("WEB_URL")))

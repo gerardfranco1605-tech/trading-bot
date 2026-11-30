@@ -96,7 +96,7 @@ def analizar(cfg, demo=False, log=print):
                            "puntuaciones": punt, "senal": sen, "grafico": _grafico(s)})
         if not demo:
             import time
-            time.sleep(0.3)   # no saturar las fuentes de datos
+            time.sleep(0.1)   # no saturar las fuentes de datos
 
     resultados.sort(key=lambda r: -r["senal"]["total"])
     categorias = []
@@ -106,6 +106,7 @@ def analizar(cfg, demo=False, log=print):
             categorias.append(c)
     return {
         "fecha": pd.Timestamp.now(tz="Europe/Madrid").strftime("%Y-%m-%d %H:%M"),
+        "ts": int(pd.Timestamp.now(tz="UTC").timestamp()),
         "demo": demo,
         "horizontes": cfg["horizontes"],
         "categorias": categorias,

@@ -161,8 +161,30 @@ function bloqueNoticias(s){
     <details><summary>Ver todas las noticias (${(s.todas||[]).length})</summary>${listaNoticias(s.todas)}</details>`;
 }
 
-document.getElementById("fecha").textContent =
-  `Actualizado: ${D.fecha} · ${R.length} activos` + (D.demo ? " · DEMO con datos inventados" : "");
+function pintarFecha(){
+  const min = D.ts ? Math.max(0, Math.round((Date.now()/1000 - D.ts)/60)) : null;
+  const hace = min==null ? "" : min < 1 ? " (hace menos de 1 min)" : min < 120 ? ` (hace ${min} min)` : "";
+  document.getElementById("fecha").textContent =
+    `Actualizado: ${D.fecha}${hace} · ${R.length} activos · se actualiza cada 15 min en horario de mercado` + (D.demo ? " · DEMO con datos inventados" : "");
+}
+pintarFecha(); setInterval(pintarFecha, 60000);
+async function buscarNuevos(){
+  if(location.protocol !== "https:" || document.hidden) return;
+  try{
+    const t = await (await fetch(location.pathname + "?t=" + Date.now(), {cache:"no-store"})).text();
+    const m = t.match(/"ts":\s*(\d+)/);
+    if(m && +m[1] > (D.ts||0) && !document.getElementById("nuevos")){
+      const b = document.createElement("button");
+      b.id = "nuevos"; b.className = "btn";
+      b.style.cssText = "position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.25)";
+      b.textContent = "Hay datos nuevos · Actualizar";
+      b.onclick = () => location.reload();
+      document.body.appendChild(b);
+    }
+  }catch(e){}
+}
+setInterval(buscarNuevos, 120000);
+document.addEventListener("visibilitychange", buscarNuevos);
 
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => irA(b.dataset.v));
 function irA(v){

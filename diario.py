@@ -57,16 +57,16 @@ def cartera(precios_actuales):
 
 
 def guardar_senales(resultados):
+    """Guarda las señales de la primera ejecución de cada día. Devuelve True si es la primera del día."""
     _asegurar()
-    hoy = pd.Timestamp.today().strftime("%Y-%m-%d")
+    hoy = pd.Timestamp.now(tz="Europe/Madrid").strftime("%Y-%m-%d")
+    viejo = pd.read_csv(SENALES) if os.path.exists(SENALES) else pd.DataFrame(columns=["fecha"])
+    if (viejo["fecha"].astype(str) == hoy).any():
+        return False
     filas = [{"fecha": hoy, "ticker": r["ticker"], "precio": r["tecnico"]["precio"],
               "puntuacion": r["senal"]["total"], "senal": r["senal"]["clase"]} for r in resultados]
-    nuevo = pd.DataFrame(filas)
-    if os.path.exists(SENALES):
-        viejo = pd.read_csv(SENALES)
-        viejo = viejo[viejo.fecha != hoy]
-        nuevo = pd.concat([viejo, nuevo])
-    nuevo.to_csv(SENALES, index=False)
+    pd.concat([viejo, pd.DataFrame(filas)]).to_csv(SENALES, index=False)
+    return True
 
 
 def evaluar_senales(precios, dias=21):
