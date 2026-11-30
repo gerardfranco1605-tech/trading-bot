@@ -1,11 +1,15 @@
-name: Bot diario de mercado
+name: Bot de mercado
 
 on:
   schedule:
-    # Lunes a viernes a las 06:17 UTC = 07:17 en España en invierno (08:17 en verano)
-    - cron: "17 6 * * 1-5"
+    # Cada 15 minutos de lunes a viernes, de 06:00 a 21:45 UTC
+    # (07:00–22:45 en España en invierno, 08:00–23:45 en verano): cubre las bolsas europeas y de EE. UU.
+    - cron: "*/15 6-21 * * 1-5"
+    # Fines de semana, cada hora (solo se mueven las criptomonedas)
+    - cron: "7 8-21 * * 0,6"
   workflow_dispatch:      # botón "Run workflow" para ejecutarlo a mano
-  push:                   # se ejecuta solo al subir los archivos o al editar config.yaml
+  push:                   # se ejecuta al editar config.yaml u otros archivos
+    branches: [main]
     paths-ignore:
       - "historial/**"
       - "docs/**"
@@ -15,12 +19,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: bot-diario
+  group: bot-mercado
   cancel-in-progress: false
 
 jobs:
   analizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v5
 
@@ -39,11 +44,20 @@ jobs:
           WEB_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python bot.py
 
-      - name: Publicar web e historial
+      - name: Publicar la web (rama gh-pages, sin acumular historial)
         run: |
-          rm -rf docs && mkdir docs && cp -r web/. docs/
+          cd web
+          git init -q -b gh-pages
           git config user.name "bot-trading"
           git config user.email "bot-trading@users.noreply.github.com"
-          git add docs historial
-          git commit -m "Informe $(date +%F)" || echo "Sin cambios"
-          git push
+          git add -A
+          git commit -q -m "Web $(date -u +'%F %H:%M') UTC"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+
+      - name: Guardar historial de señales (una vez al día)
+        run: |
+          git config user.name "bot-trading"
+          git config user.email "bot-trading@users.noreply.github.com"
+          git rm -r -q --ignore-unmatch docs
+          git add historial
+          git diff --cached --quiet || (git commit -q -m "Señales $(date +%F)" && git push -q)
