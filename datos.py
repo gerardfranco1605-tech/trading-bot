@@ -16,9 +16,9 @@ MACRO = {
 
 # Consultas de noticias de contexto general
 CONSULTAS_CONTEXTO = {
-    "economia": "economy inflation interest rates central bank",
-    "politica": "geopolitics election tariffs sanctions government policy markets",
-    "social": "consumer confidence unemployment strikes protests",
+    "economia": "economy OR inflation OR \"interest rates\" OR \"central bank\"",
+    "politica": "geopolitics OR election OR tariffs OR sanctions OR \"government policy\" markets",
+    "social": "\"consumer confidence\" OR unemployment OR strikes OR protests",
 }
 
 
