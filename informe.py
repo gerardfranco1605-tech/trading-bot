@@ -96,7 +96,7 @@ def generar(resultados, macro, contexto, cartera_filas, realizado, evaluacion, h
                  f"<span class='badge {s['clase']}'>{s['texto']}</span></h3>")
         h.append("<div class='cols'><div><b>Puntuaciones</b><table>"
                  + "".join(f"<tr><td>{k.capitalize()}</td><td>{_barra(v)}</td></tr>"
-                           for k, v in r["puntuaciones"].items())
+                           for k, v in r["puntuaciones"].items() if v is not None)
                  + f"<tr><th>Total</th><th>{_barra(s['total'])}</th></tr></table></div>")
         sma200 = "–" if t["sma200"] != t["sma200"] else f"{t['sma200']:.2f}"
         h.append(f"<div><b>Técnico</b><table>"

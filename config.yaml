@@ -1,38 +1,134 @@
 # ============================================================
-#  CONFIGURACIÓN DEL ASISTENTE DE TRADING
-#  Edita esta lista con los valores que quieras vigilar.
-#  "ticker" = símbolo de Yahoo Finance (búscalo en finance.yahoo.com)
-#  "nombre" = nombre que se usará para buscar noticias (mejor en inglés)
+#  CONFIGURACIÓN DEL BOT DE ANÁLISIS
+#  Para añadir o quitar activos, edita esta lista.
+#  ticker    = símbolo de Yahoo Finance (búscalo en finance.yahoo.com)
+#  nombre    = nombre que se muestra y con el que se buscan noticias
+#  categoria = grupo en el que aparece en la web
+#  noticias  = (opcional) búsqueda de noticias personalizada
 # ============================================================
 
 valores:
-  - ticker: ASTS
-    nombre: AST SpaceMobile
-  - ticker: AAPL
-    nombre: Apple
-  - ticker: MSFT
-    nombre: Microsoft
-  - ticker: IWDA.AS
-    nombre: iShares MSCI World ETF
-  - ticker: SAN.MC
-    nombre: Banco Santander
+  # ---------------- Acciones EE. UU. ----------------
+  - {ticker: AAPL, nombre: Apple, categoria: Acciones EE. UU.}
+  - {ticker: MSFT, nombre: Microsoft, categoria: Acciones EE. UU.}
+  - {ticker: NVDA, nombre: Nvidia, categoria: Acciones EE. UU.}
+  - {ticker: AMZN, nombre: Amazon, categoria: Acciones EE. UU.}
+  - {ticker: GOOGL, nombre: Alphabet (Google), categoria: Acciones EE. UU., noticias: '"Alphabet" OR "Google" stock'}
+  - {ticker: META, nombre: Meta Platforms, categoria: Acciones EE. UU.}
+  - {ticker: TSLA, nombre: Tesla, categoria: Acciones EE. UU.}
+  - {ticker: AVGO, nombre: Broadcom, categoria: Acciones EE. UU.}
+  - {ticker: AMD, nombre: AMD, categoria: Acciones EE. UU., noticias: '"Advanced Micro Devices" OR "AMD stock"'}
+  - {ticker: NFLX, nombre: Netflix, categoria: Acciones EE. UU.}
+  - {ticker: ORCL, nombre: Oracle, categoria: Acciones EE. UU.}
+  - {ticker: CRM, nombre: Salesforce, categoria: Acciones EE. UU.}
+  - {ticker: INTC, nombre: Intel, categoria: Acciones EE. UU.}
+  - {ticker: PLTR, nombre: Palantir, categoria: Acciones EE. UU.}
+  - {ticker: UBER, nombre: Uber, categoria: Acciones EE. UU.}
+  - {ticker: JPM, nombre: JPMorgan Chase, categoria: Acciones EE. UU.}
+  - {ticker: V, nombre: Visa, categoria: Acciones EE. UU., noticias: '"Visa Inc" OR "Visa stock"'}
+  - {ticker: MA, nombre: Mastercard, categoria: Acciones EE. UU.}
+  - {ticker: BRK-B, nombre: Berkshire Hathaway, categoria: Acciones EE. UU.}
+  - {ticker: LLY, nombre: Eli Lilly, categoria: Acciones EE. UU.}
+  - {ticker: UNH, nombre: UnitedHealth, categoria: Acciones EE. UU.}
+  - {ticker: JNJ, nombre: Johnson & Johnson, categoria: Acciones EE. UU.}
+  - {ticker: XOM, nombre: Exxon Mobil, categoria: Acciones EE. UU.}
+  - {ticker: KO, nombre: Coca-Cola, categoria: Acciones EE. UU.}
+  - {ticker: PEP, nombre: PepsiCo, categoria: Acciones EE. UU.}
+  - {ticker: WMT, nombre: Walmart, categoria: Acciones EE. UU.}
+  - {ticker: COST, nombre: Costco, categoria: Acciones EE. UU.}
+  - {ticker: DIS, nombre: Disney, categoria: Acciones EE. UU.}
+  - {ticker: ASTS, nombre: AST SpaceMobile, categoria: Acciones EE. UU.}
+  - {ticker: RKLB, nombre: Rocket Lab, categoria: Acciones EE. UU.}
+  - {ticker: COIN, nombre: Coinbase, categoria: Acciones EE. UU.}
 
-# Horizontes de predicción en días de mercado (5 ≈ 1 semana, 21 ≈ 1 mes, 63 ≈ 3 meses)
-horizontes: [5, 21, 63]
+  # ---------------- Acciones España ----------------
+  - {ticker: SAN.MC, nombre: Banco Santander, categoria: Acciones España}
+  - {ticker: BBVA.MC, nombre: BBVA, categoria: Acciones España}
+  - {ticker: CABK.MC, nombre: CaixaBank, categoria: Acciones España}
+  - {ticker: ITX.MC, nombre: Inditex, categoria: Acciones España}
+  - {ticker: IBE.MC, nombre: Iberdrola, categoria: Acciones España}
+  - {ticker: TEF.MC, nombre: Telefónica, categoria: Acciones España, noticias: '"Telefonica"'}
+  - {ticker: REP.MC, nombre: Repsol, categoria: Acciones España}
+  - {ticker: AMS.MC, nombre: Amadeus, categoria: Acciones España, noticias: '"Amadeus IT"'}
+  - {ticker: FER.MC, nombre: Ferrovial, categoria: Acciones España}
+  - {ticker: ACS.MC, nombre: ACS, categoria: Acciones España, noticias: '"ACS" Florentino OR construction Spain'}
+  - {ticker: AENA.MC, nombre: Aena, categoria: Acciones España}
+  - {ticker: IAG.MC, nombre: 'IAG (Iberia y British Airways)', categoria: Acciones España, noticias: '"International Airlines Group" OR "IAG" airline'}
 
-# Peso de cada análisis en la puntuación final (deben sumar 1)
+  # ---------------- Acciones Europa ----------------
+  - {ticker: ASML.AS, nombre: ASML, categoria: Acciones Europa}
+  - {ticker: SAP.DE, nombre: SAP, categoria: Acciones Europa, noticias: '"SAP SE"'}
+  - {ticker: MC.PA, nombre: LVMH, categoria: Acciones Europa}
+  - {ticker: NOVO-B.CO, nombre: Novo Nordisk, categoria: Acciones Europa}
+  - {ticker: SIE.DE, nombre: Siemens, categoria: Acciones Europa}
+  - {ticker: NESN.SW, nombre: Nestlé, categoria: Acciones Europa, noticias: '"Nestle"'}
+  - {ticker: AIR.PA, nombre: Airbus, categoria: Acciones Europa}
+  - {ticker: RHM.DE, nombre: Rheinmetall, categoria: Acciones Europa}
+  - {ticker: TTE.PA, nombre: TotalEnergies, categoria: Acciones Europa}
+
+  # ---------------- Acciones Asia ----------------
+  - {ticker: TSM, nombre: TSMC, categoria: Acciones Asia, noticias: '"TSMC" OR "Taiwan Semiconductor"'}
+  - {ticker: BABA, nombre: Alibaba, categoria: Acciones Asia}
+  - {ticker: SONY, nombre: Sony, categoria: Acciones Asia}
+  - {ticker: TM, nombre: Toyota, categoria: Acciones Asia}
+
+  # ---------------- ETFs y fondos indexados ----------------
+  - {ticker: IWDA.AS, nombre: iShares MSCI World, categoria: ETFs y fondos, noticias: '"MSCI World" OR "global stocks"'}
+  - {ticker: VWCE.DE, nombre: Vanguard FTSE All-World, categoria: ETFs y fondos, noticias: '"global stocks" OR "world equities"'}
+  - {ticker: SXR8.DE, nombre: iShares Core S&P 500, categoria: ETFs y fondos, noticias: '"S&P 500"'}
+  - {ticker: EQQQ.DE, nombre: Invesco Nasdaq-100, categoria: ETFs y fondos, noticias: '"Nasdaq 100"'}
+  - {ticker: IS3N.DE, nombre: iShares MSCI Emerging Markets, categoria: ETFs y fondos, noticias: '"emerging markets" stocks'}
+  - {ticker: EXSA.DE, nombre: iShares STOXX Europe 600, categoria: ETFs y fondos, noticias: '"Stoxx 600" OR "European stocks"'}
+  - {ticker: QDVE.DE, nombre: iShares S&P 500 Tecnología, categoria: ETFs y fondos, noticias: '"tech stocks"'}
+  - {ticker: SPY, nombre: SPDR S&P 500 (EE. UU.), categoria: ETFs y fondos, noticias: '"S&P 500"'}
+  - {ticker: QQQ, nombre: Invesco QQQ (EE. UU.), categoria: ETFs y fondos, noticias: '"Nasdaq" stocks'}
+  - {ticker: TLT, nombre: Bonos EE. UU. 20+ años (TLT), categoria: ETFs y fondos, noticias: '"Treasury yields" OR "bond market"'}
+  - {ticker: VNQ, nombre: Inmobiliario EE. UU. (REIT), categoria: ETFs y fondos, noticias: '"REIT" OR "real estate stocks"'}
+
+  # ---------------- Índices ----------------
+  - {ticker: ^GSPC, nombre: S&P 500, categoria: Índices, noticias: '"S&P 500"'}
+  - {ticker: ^IXIC, nombre: Nasdaq Composite, categoria: Índices, noticias: '"Nasdaq"'}
+  - {ticker: ^DJI, nombre: Dow Jones, categoria: Índices, noticias: '"Dow Jones"'}
+  - {ticker: ^IBEX, nombre: IBEX 35, categoria: Índices, noticias: '"Ibex 35" OR "Spanish stocks"'}
+  - {ticker: ^GDAXI, nombre: DAX (Alemania), categoria: Índices, noticias: '"DAX" German stocks'}
+  - {ticker: ^STOXX50E, nombre: Euro Stoxx 50, categoria: Índices, noticias: '"Euro Stoxx 50" OR "European shares"'}
+  - {ticker: ^N225, nombre: Nikkei 225 (Japón), categoria: Índices, noticias: '"Nikkei"'}
+  - {ticker: ^FTSE, nombre: FTSE 100 (Reino Unido), categoria: Índices, noticias: '"FTSE 100"'}
+
+  # ---------------- Materias primas ----------------
+  - {ticker: GC=F, nombre: Oro, categoria: Materias primas, noticias: 'gold price'}
+  - {ticker: SI=F, nombre: Plata, categoria: Materias primas, noticias: 'silver price'}
+  - {ticker: CL=F, nombre: Petróleo WTI, categoria: Materias primas, noticias: 'oil price OR crude OR OPEC'}
+  - {ticker: NG=F, nombre: Gas natural, categoria: Materias primas, noticias: '"natural gas" price'}
+  - {ticker: HG=F, nombre: Cobre, categoria: Materias primas, noticias: 'copper price'}
+
+  # ---------------- Criptomonedas ----------------
+  - {ticker: BTC-EUR, nombre: Bitcoin, categoria: Criptomonedas}
+  - {ticker: ETH-EUR, nombre: Ethereum, categoria: Criptomonedas}
+  - {ticker: SOL-EUR, nombre: Solana, categoria: Criptomonedas, noticias: '"Solana" crypto'}
+  - {ticker: XRP-EUR, nombre: XRP, categoria: Criptomonedas, noticias: '"XRP" Ripple'}
+  - {ticker: ADA-EUR, nombre: Cardano, categoria: Criptomonedas, noticias: '"Cardano" crypto'}
+
+  # ---------------- Divisas ----------------
+  - {ticker: EURUSD=X, nombre: Euro / dólar, categoria: Divisas, noticias: 'euro dollar exchange rate'}
+  - {ticker: EURGBP=X, nombre: Euro / libra, categoria: Divisas, noticias: 'euro pound exchange rate'}
+
+# Horizontes de predicción en días de mercado (5 ≈ 1 semana, 21 ≈ 1 mes, 63 ≈ 3 meses, 126 ≈ 6 meses, 252 ≈ 1 año)
+horizontes: [5, 21, 63, 126, 252]
+
+# Peso de cada análisis en la puntuación final.
+# Si un activo no tiene un dato (por ejemplo, analistas en cripto), su peso se reparte entre los demás.
 pesos:
-  tecnico: 0.35
-  probabilidad: 0.25
+  tecnico: 0.30
+  probabilidad: 0.20
   noticias: 0.20
-  macro: 0.20
+  analistas: 0.15
+  macro: 0.15
 
-# Umbrales de la señal final (puntuación entre -1 y +1)
 umbral_favorable: 0.25
 umbral_desfavorable: -0.25
 
-# Noticias: cuántos titulares analizar por consulta
-max_noticias: 25
+# Noticias: cuántos titulares leer por consulta
+max_noticias: 30
 
-# Moneda en la que registras tus operaciones (solo informativo)
 moneda: EUR

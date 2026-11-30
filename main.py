@@ -74,7 +74,7 @@ def main():
         print(f"Registrada {a.tipo} de {a.cantidad:g} {a.ticker.upper()} a {a.precio}")
     elif a.cmd == "cartera":
         ops = diario.operaciones()
-        precios = datos.precios(list(ops.ticker.unique()), "5d") if len(ops) else {}
+        precios = datos.precios(list(ops.ticker.unique()), "5d")[0] if len(ops) else {}
         filas, realizado = diario.cartera({t: float(s.iloc[-1]) for t, s in precios.items()})
         for f in filas:
             g = f"{f['ganancia_pct']*100:+.1f}%" if f["ganancia_pct"] is not None else "–"

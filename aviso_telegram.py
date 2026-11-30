@@ -24,26 +24,33 @@ def descubrir_chat(token):
     return None
 
 
-def resumen(res, evaluacion, web_url=None):
+def _linea(r, h1):
+    e = html.escape
+    s = r["senal"]
+    p = r["prob"][h1]["prob_combinada"] * 100
+    return f"{EMOJI[s['clase']]} <b>{e(r['ticker'])}</b> {e(r['nombre'])} · {s['total']:+.2f} · P {p:.0f}%"
+
+
+def resumen(res, evaluacion, web_url=None, n=5):
     e = html.escape
     h1 = 21 if 21 in res["horizontes"] else res["horizontes"][0]
-    lineas = [f"<b>📊 Informe de mercado · {e(res['fecha'])}</b>", ""]
+    rs = res["resultados"]
+    fav = sum(r["senal"]["clase"] == "fav" for r in rs)
+    desf = sum(r["senal"]["clase"] == "desf" for r in rs)
+    lineas = [f"<b>📊 Informe de mercado · {e(res['fecha'])}</b>",
+              f"{len(rs)} activos analizados · 🟢 {fav} favorables · 🔴 {desf} desfavorables", ""]
     m = res["macro"]
     lineas.append(f"<b>Contexto macro:</b> {m['puntuacion']:+.2f}")
-    for mot in m["motivos"][:3]:
-        lineas.append(f"• {e(mot)}")
-    lineas.append("")
-    lineas.append(f"<b>Señales</b> (P = probabilidad de subir en {h1} días)")
-    for r in res["resultados"]:
-        s = r["senal"]
-        p = r["prob"][h1]["prob_combinada"] * 100
-        lineas.append(f"{EMOJI[s['clase']]} <b>{e(r['ticker'])}</b> {s['total']:+.2f} · "
-                      f"{e(s['texto'].split(' · ')[1])} · P {p:.0f}% · conf. {s['confianza']}")
+    lineas += [f"• {e(x)}" for x in m["motivos"][:3]]
+    lineas += ["", f"<b>⬆️ Más favorables</b> (P = prob. de subir en {h1} días)"]
+    lineas += [_linea(r, h1) for r in rs[:n]]
+    lineas += ["", "<b>⬇️ Más desfavorables</b>"]
+    lineas += [_linea(r, h1) for r in rs[-n:][::-1]]
     if evaluacion:
         pct = evaluacion["aciertos"] / evaluacion["total"] * 100
         lineas += ["", f"🎯 Aciertos de señales pasadas: {evaluacion['aciertos']}/{evaluacion['total']} ({pct:.0f}%)"]
     if web_url:
-        lineas += ["", f'🔗 <a href="{e(web_url)}">Ver informe completo</a>']
+        lineas += ["", f'🔗 <a href="{e(web_url)}">Ver informe completo y simulador</a>']
     lineas += ["", "<i>Herramienta de apoyo, no recomendación de inversión. Decides tú.</i>"]
     return "\n".join(lineas)
 
